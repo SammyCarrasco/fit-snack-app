@@ -30,24 +30,24 @@ function guardarStorage(clave, valor) {
 // ---------- Catálogo (precios tomados del sitio web de Fit Snack, en Lempiras) ----------
 // [id, nombre, categoría, precio, precio anterior, vida útil, descripción, imagen, emoji]
 const productosFitSnack = [
-  [1, "Granola Natural 250 g", "Granolas y Cereales", 75, 150, "Indicada en el empaque", "Granola natural en presentación de 250 g. Oferta de lanzamiento: 50% más barata.", "img/granola-natural.jpg", "🥣"],
-  [2, "Granola Artesanal Miel 250 g", "Granolas y Cereales", 50, null, "Indicada en el empaque", "Granola artesanal con miel en presentación de 250 g.", "img/granola.jpg", "🍯"],
-  [3, "Granola Chocolate Amargo 150 g", "Granolas y Cereales", 30, null, "Indicada en el empaque", "Granola con chocolate amargo en presentación de 150 g.", "img/granola-chocolate.jpg", "🍫"],
-  [4, "Granola Frutos Rojos 150 g", "Granolas y Cereales", 35, null, "Indicada en el empaque", "Granola con frutos rojos en presentación de 150 g.", "img/granola-frutos-rojos.jpg", "🍓"],
-  [5, "Barra Avena Cacao Crunch 40 g", "Barras & Yogures", 18, null, "Indicada en el empaque", "Barra de avena con cacao crujiente de 40 g.", "img/barra-cacao.jpg", "🍫"],
-  [6, "Barra Avena Mantequilla Maní 40 g", "Barras & Yogures", 18, null, "Indicada en el empaque", "Barra de avena con mantequilla de maní de 40 g.", "img/barra-mani.jpg", "🥜"],
-  [7, "Barra Avena Manzana 40 g", "Barras & Yogures", 18, null, "Indicada en el empaque", "Barra de avena con manzana de 40 g.", "img/barra-manzana.jpg", "🍎"],
-  [8, "Almendras con Sal 100 g", "Mixes", 40, null, "Indicada en el empaque", "Almendras con sal en presentación de 100 g.", "img/almendras.jpg", "🌰"],
-  [9, "Nueces Pecanas Tostadas 100 g", "Mixes", 55, null, "Indicada en el empaque", "Nueces pecanas tostadas en presentación de 100 g.", "img/nueces-pecanas.jpg", "🌰"],
-  [10, "Mix Frutos Secos 100 g", "Mixes", 30, null, "Indicada en el empaque", "Mezcla de frutos secos en presentación de 100 g.", "img/mix-frutos.jpg", "🥜"]
+  [1, "Granola Natural 250 g", "Granolas y Cereales", 75, 150, "Indicada en el empaque", "Granola natural en presentación de 250 g. Oferta de lanzamiento: 50% más barata.", "img/granola natural 250g.jpeg", "🥣"],
+  [2, "Granola Artesanal Miel 250 g", "Granolas y Cereales", 50, null, "Indicada en el empaque", "Granola artesanal con miel en presentación de 250 g.", "img/granola artesanal miel 250g.jpeg", "🍯"],
+  [3, "Granola Chocolate Amargo 150 g", "Granolas y Cereales", 30, null, "Indicada en el empaque", "Granola con chocolate amargo en presentación de 150 g.", "img/granola chocolate amargo 150g.jpeg", "🍫"],
+  [4, "Granola Frutos Rojos 150 g", "Granolas y Cereales", 35, null, "Indicada en el empaque", "Granola con frutos rojos en presentación de 150 g.", "img/granola frutos rojos 150g.jpeg", "🍓"],
+  [5, "Barra Avena Cacao Crunch 40 g", "Barras & Yogures", 18, null, "Indicada en el empaque", "Barra de avena con cacao crujiente de 40 g.", "img/barra avena cacao crunch 40g.jpeg", "🍫"],
+  [6, "Barra Avena Mantequilla Maní 40 g", "Barras & Yogures", 18, null, "Indicada en el empaque", "Barra de avena con mantequilla de maní de 40 g.", "img/barra avena mantequilla mani 40g.jpeg", "🥜"],
+  [7, "Barra Avena Manzana 40 g", "Barras & Yogures", 18, null, "Indicada en el empaque", "Barra de avena con manzana de 40 g.", "img/barra avena manzana 40g.jpeg", "🍎"],
+  [8, "Almendras con Sal 100 g", "Mixes", 40, null, "Indicada en el empaque", "Almendras con sal en presentación de 100 g.", "img/almendras con sal 100g.jpeg", "🌰"],
+  [9, "Nueces Pecanas Tostadas 100 g", "Mixes", 55, null, "Indicada en el empaque", "Nueces pecanas tostadas en presentación de 100 g.", "img/nueves pecanas tostadas 100g.jpeg", "🌰"],
+  [10, "Mix Frutos Secos 100 g", "Mixes", 30, null, "Indicada en el empaque", "Mezcla de frutos secos en presentación de 100 g.", "img/mix frutos secos 100g.jpeg", "🥜"]
 ].map(([id, nombre, categoria, precio, precioAnterior, vidaUtil, descripcion, imagen, emoji]) =>
   ({ id, nombre, categoria, precio, precioAnterior, enOferta: precioAnterior !== null, vidaUtil, descripcion, imagen, emoji }));
 
 // El precio anterior de cada combo es la suma de sus productos por separado
 const combosFitSnack = [
-  [101, "Combo Energía", "Combo • 390 g", 120, 133, "Indicada en el empaque", "Incluye Granola Natural 250 g, Almendras con Sal 100 g y Barra Avena Cacao Crunch 40 g.", "img/combo-energia.jpg", "⚡"],
-  [102, "Combo Barras", "Combo • 120 g", 50, 54, "Indicada en el empaque", "Incluye Barra Avena Cacao Crunch 40 g, Barra Avena Mantequilla Maní 40 g y Barra Avena Manzana 40 g.", "img/combo-barras.jpg", "🌾"],
-  [103, "Combo Frutos Secos", "Combo • 300 g", 110, 125, "Indicada en el empaque", "Incluye Mix Frutos Secos 100 g, Almendras con Sal 100 g y Nueces Pecanas Tostadas 100 g.", "img/combo-frutos-secos.jpg", "🥜"]
+  [101, "Combo Energía", "Combo • 390 g", 120, 133, "Indicada en el empaque", "Incluye Granola Natural 250 g, Almendras con Sal 100 g y Barra Avena Cacao Crunch 40 g.", "img/combo energia 120.jpeg", "⚡"],
+  [102, "Combo Barras", "Combo • 120 g", 50, 54, "Indicada en el empaque", "Incluye Barra Avena Cacao Crunch 40 g, Barra Avena Mantequilla Maní 40 g y Barra Avena Manzana 40 g.", "img/combo barras L50.jpeg", "🌾"],
+  [103, "Combo Frutos Secos", "Combo • 300 g", 110, 125, "Indicada en el empaque", "Incluye Mix Frutos Secos 100 g, Almendras con Sal 100 g y Nueces Pecanas Tostadas 100 g.", "img/combo frutos secos L110.jpeg", "🥜"]
 ].map(([id, nombre, categoria, precio, precioAnterior, vidaUtil, descripcion, imagen, emoji]) =>
   ({ id, nombre, categoria, precio, precioAnterior, vidaUtil, descripcion, imagen, emoji }));
 
