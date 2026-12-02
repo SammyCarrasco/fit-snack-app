@@ -977,9 +977,8 @@ h2 {
   .banner-hero {
     padding: 72px 56px;
     border-radius: 24px;
-    background:
-      linear-gradient(90deg, rgba(27,58,23,0.96) 0%, rgba(27,58,23,0.9) 45%, rgba(27,58,23,0.7) 100%),
-      url("img/portada fit snack.jpeg") center / cover no-repeat;
+     background: linear-gradient(90deg, rgba(20,45,20,.85) 0%, rgba(20,45,20,.25) 100%),
+              url("img/portada.jpeg") center/cover;
   }
   .banner-hero::before, .banner-hero::after { display: none; }
   .banner-hero h2 { font-size: 2.8rem; max-width: 16ch; }
